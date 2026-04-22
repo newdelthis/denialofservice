@@ -1,0 +1,20 @@
+version: '3'
+
+services:
+  server:
+    image: python:3.10
+    container_name: tcp-server
+    working_dir: /app
+    volumes:
+      - ./server:/app
+    command: python server.py
+    ports:
+      - "9999:9999"
+
+  attacker:
+    image: python:3.10
+    container_name: tcp-attacker
+    working_dir: /app
+    volumes:
+      - ./attacker:/app
+    command: tail -f /dev/null   # keep container running
